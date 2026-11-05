@@ -9,16 +9,21 @@ function httpError(status, message) {
 
 async function createTask(store, input = {}) {
   const { title, priority } = input;
+
   if (typeof title !== 'string' || title.length === 0) {
     throw httpError(400, 'title is required');
   }
+
   if (title.length > 100) {
     throw httpError(400, 'title is too long');
   }
+
   const level = priority ?? 'medium';
+
   if (!PRIORITIES.includes(level)) {
     throw httpError(400, 'invalid priority');
   }
+
   return store.add({
     title,
     priority: level,
@@ -30,18 +35,22 @@ async function createTask(store, input = {}) {
 
 async function listTasks(store, { priority } = {}) {
   const all = await store.all();
-  if (priority == null) {
-    return all;
-  }
-  return all.filter((t) => t.priority === priority);
+
+  const filtered = priority == null
+    ? all
+    : all.filter((t) => t.priority === priority);
+
+  return filtered.sort((a, b) => b.id - a.id);
 }
 
 async function getTask(store, id) {
   const all = await store.all();
   const task = all.find((t) => t.id == id);
+
   if (!task) {
     throw httpError(404, 'task not found');
   }
+
   return task;
 }
 
@@ -60,12 +69,20 @@ async function removeTask(store, id) {
 async function stats(store) {
   const all = await store.all();
   const done = all.filter((t) => t.done).length;
+
   return {
     total: all.length,
     done,
     open: all.length - done,
-    doneRate: Math.round(done / all.length),
+    doneRate: all.length === 0 ? 0 : Math.round((done / all.length) * 100),
   };
 }
 
-module.exports = { createTask, listTasks, getTask, completeTask, removeTask, stats };
+module.exports = {
+  createTask,
+  listTasks,
+  getTask,
+  completeTask,
+  removeTask,
+  stats,
+};
