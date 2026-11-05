@@ -1,6 +1,6 @@
 # ჩაბარების ფორმა
 
-სახელი, გვარი:
+სახელი, გვარი: ლაშა ჭიპაშვილი
 GitHub მომხმარებელი:
 რეპოზიტორია:
 
@@ -10,7 +10,7 @@ GitHub მომხმარებელი:
 
 ## Git workflows
 
-- PR, feature/priority-filter:
+- PR, feature/priority-filter: https://github.com/lasha-chipashvili/devops-midterm-1/pull/1
 - PR, feature/due-date:
 
 ## CI GitHub Actions-ით
